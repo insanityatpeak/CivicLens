@@ -5,7 +5,7 @@ Python 3.12 and a start command can run it. Verified only on a local Windows mac
 
 ## Before you deploy
 1. Free tiers are rate-limited and a public app with shared keys can be exhausted (the Gemini free quota already ran out once during development, HTTP 429); that is why a second provider is chained as a fallback.
-2. Decide the repo is ready: add a license.
+2. Set the API keys as host secrets, never in the repo.
 
 ## Run command
 ```
@@ -28,5 +28,5 @@ Open the URL, run an example photo, and confirm there is **no** red "DEMONSTRATI
 - OpenRouter free models: 50 requests per day in total (1,000 with $10 credit). When it is used up there is no fallback and users see a "busy" message.
 
 ## Mitigations in the app
-10 MB upload cap; soft cap of 10 real-model analyses per browser session (in-memory, resets on server restart, per-cookie so it is easy to evade: NOT a rate limit); visible fallback banner; provider errors shown in plain language, details only in server logs.
+10 MB upload cap; cap of 10 real-model analyses per client IP per hour (in-memory, resets on server restart); visible fallback banner; provider errors shown in plain language, details only in server logs.
 Not built: global rate limiting, bring-your-own-key, persistent storage (nothing is stored by design).

@@ -12,9 +12,9 @@ Stack: FastAPI backend + static single-page frontend; Groq (primary), OpenRouter
 - Real vision calls through the app: pothole and garbage example photos (Groq, a few seconds); faces flagged on a user photo; a crowded-train photo was classified "Other civic issue" with a privacy note.
 - Real English and Hindi drafts through the app and on the live site (Groq); the validator passes them.
 - Provider fallback: with Groq forced to fail, OpenRouter answered and the draft passed (single run). Groq 429s during testing also fell through to OpenRouter.
-- Validator: injected phone, date, department, unknown source, invented location, unhedged inference, submission claim, inference listed as photo evidence, English words in Hindi text (unit tests, 79 total).
+- Validator: injected phone, date, department, unknown source, invented location, unhedged inference, submission claim, inference listed as photo evidence, English words in Hindi text (unit tests).
 - Friendly provider errors (quota text instead of raw API output) shown in the UI.
-- Session analysis cap (tests, with a real-style provider stub).
+- Per-IP hourly analysis cap (tests, with a real-style provider stub).
 - Deployed and loaded: https://civiclens-prns.onrender.com/ (garbage example to English draft to Hindi draft, desktop and mobile, no fallback banner).
 
 **Implemented but unverified**
@@ -26,7 +26,7 @@ Stack: FastAPI backend + static single-page frontend; Groq (primary), OpenRouter
 - Print output as a physical page or PDF (print stylesheet checked in emulated print media only).
 
 **Not implemented**
-- Real evaluation/metrics (no labeled photo set); face and plate blurring; official reporting-channel links; screenshots in the repo; LICENSE; bring-your-own-key; global rate limiting.
+- Real evaluation/metrics (no labeled photo set); face and plate blurring; official reporting-channel links; screenshots in the repo; bring-your-own-key; global rate limiting.
 
 ## AI models and keys
 - Primary: Groq `qwen/qwen3.8-27b`. Fallback: OpenRouter `nvidia/nemotron-3.5-super-vl:free` (reasoning off). Second fallback: Gemini `gemini-2.5-flash` (wired in; NOT yet run in this configuration, no key set yet). Keys come from environment variables (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`), never committed. Temperature 0.2.
@@ -46,7 +46,7 @@ Dockerfile, render.yaml       deployment files
 ```
 
 ## Tests
-`79 passed` and ruff clean (2026-11-05). They use scripted, canned or mocked-HTTP providers: they test logic, not model quality. Browser checks were scripted with Playwright (not part of the repo test suite).
+85 tests, ruff and mypy run in CI on every push. They use scripted, canned or mocked-HTTP providers: they test logic, not model quality. Browser checks were scripted with Playwright (not part of the repo test suite).
 
 ## Evaluation
 None. `eval/REPORT.md` says so. Real-model checks so far are single runs: Groq English and Hindi drafts on two photos (all validator-pass), OpenRouter Hindi N=8 (all pass after retry, median 7.6 s), no ground-truth labels, same author as the prompts.
@@ -61,4 +61,4 @@ Deployed on Render free tier (instances sleep when idle; shared keys; see limits
 Vision stage unevaluated; the crowded-train photo was accepted as an "other civic issue" (over-acceptance risk); one observation on a face photo described a person's action although the prompt says not to describe individuals; validator is pattern-based; English and Hindi only; no blurring; provider quotas are the practical ceiling for a public demo; when both providers are throttled users see a "busy" message.
 
 ## Remaining user actions
-LICENSE; screenshots; confirm rights for the three user-supplied photos before showing them publicly; consider $10 OpenRouter credit or Groq's dev tier before a live demo; native-speaker review of Hindi strings; label a photo set and run `eval/run_eval.py`.
+Screenshots; confirm rights for the three user-supplied photos before showing them publicly; consider $10 OpenRouter credit or Groq's dev tier before a live demo; native-speaker review of Hindi strings; label a photo set and run `eval/run_eval.py`.
