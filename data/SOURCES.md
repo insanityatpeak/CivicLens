@@ -1,6 +1,6 @@
 # Sample Image Sources
 
-No images have been added yet. Do not add images without recording source and license here.
+Two CC0 images are committed (listed below). Do not add images without recording source and license here.
 
 ## Checklist for the user (target set)
 Use only images you own, public domain, or Creative Commons that allows reuse (record attribution).
