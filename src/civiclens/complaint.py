@@ -19,7 +19,8 @@ Reply with ONE JSON object only with keys:
   "claim_sources": [{{"statement": str, "source": "o<N>" or "user:<field>"}}], "missing_info": [str]}}
 Rules:
 - State only what is in observations of type "observed" or in the user facts. Inferred observations may appear only in hedged wording ("may", "could pose a risk").
-- Every entry in observed_evidence must also appear, word for word, as a "statement" in claim_sources with its source.
+- Write every observed_evidence entry and every claim_sources "statement" in {language}: translate the ledger text, never copy ledger text that is in another language.
+- Then repeat each observed_evidence entry, exactly as you wrote it, as a "statement" in claim_sources with its source.
 - location: use the user's location_text exactly; if none was given set null and add "location" to missing_info.
 - NEVER invent a location, date, injury, severity, department, authority, phone number, email or link.
 - When writing Hindi, translate every word, including technical terms. Do not leave English words or parenthesised English in the text; the only exception is text copied from the user facts.

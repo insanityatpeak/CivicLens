@@ -4,9 +4,9 @@ import json
 import pytest
 from conftest import ScriptedProvider, analysis_json, good_draft
 
-from civiclens.complaint import ComplaintError, generate_complaint
+from civiclens.complaint import ComplaintError, _build_prompt, generate_complaint
 from civiclens.i18n import validate_language
-from civiclens.schemas import ImageAnalysis
+from civiclens.schemas import ImageAnalysis, UserContext
 
 
 def test_clean_draft_passes_first_try(analysis, ctx):
@@ -61,3 +61,11 @@ def test_prompt_contains_only_user_provided_facts(analysis):
     p = ScriptedProvider([json.dumps(good_draft(location=None, claim_sources=good_draft()["claim_sources"][:2]))])
     generate_complaint(p, analysis, UserContext(), "en")
     assert "location_text" not in p.prompts[0].split("User facts (JSON):")[1]
+
+
+def test_prompt_asks_for_translated_evidence():
+    """Without this, the OpenRouter model copied English ledger lines into every Hindi draft (2 calls per draft)."""
+    a = ImageAnalysis(category="pothole_road_damage", category_confidence="high", is_civic_issue=True,
+                      observations=[{"id": "o1", "text": "A hole in the road", "type": "observed", "confidence": "high"}])
+    prompt = _build_prompt(a, UserContext(), "hi", None)
+    assert "never copy ledger text that is in another language" in prompt

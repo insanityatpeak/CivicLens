@@ -20,7 +20,7 @@ Stack: FastAPI backend + static single-page frontend; Groq (primary), OpenRouter
 **Implemented but unverified**
 - Camera capture on a real phone; Safari, Firefox and other browsers; any screen reader.
 - Hindi interface strings (written by the assistant, no native-speaker review) and Hindi draft quality (readable, judged by the AI assistant only).
-- OpenRouter fallback on the live site (verified locally only); OpenRouter first-attempt behaviour (every draft with reasoning off needed the retry; cause not diagnosed because its free daily quota ran out).
+- OpenRouter fallback on the live site (verified locally only).
 - Clarifying question and no-issue decline with a real model (no suitable real photo produced them; verified with the labeled fallback and unit tests).
 - Dockerfile and `render.yaml` as a Blueprint (the live service was created by hand following the same commands).
 - Print output as a physical page or PDF (print stylesheet checked in emulated print media only).
@@ -46,7 +46,7 @@ Dockerfile, render.yaml       deployment files
 ```
 
 ## Tests
-85 tests, ruff and mypy run in CI on every push. They use scripted, canned or mocked-HTTP providers: they test logic, not model quality. Browser checks were scripted with Playwright (not part of the repo test suite).
+86 tests, ruff and mypy run in CI on every push. They use scripted, canned or mocked-HTTP providers: they test logic, not model quality. Browser checks were scripted with Playwright (not part of the repo test suite).
 
 ## Evaluation
 None. `eval/REPORT.md` says so. Real-model checks so far are single runs: Groq English and Hindi drafts on two photos (all validator-pass), OpenRouter Hindi N=8 (all pass after retry, median 7.6 s), no ground-truth labels, same author as the prompts.
