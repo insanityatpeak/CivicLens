@@ -26,7 +26,7 @@ Stack: FastAPI backend + static single-page frontend; Groq (primary), OpenRouter
 - Print output as a physical page or PDF (print stylesheet checked in emulated print media only).
 
 **Not implemented**
-- Real evaluation/metrics (no labeled photo set); face and plate blurring; official reporting-channel links; screenshots in the repo; bring-your-own-key; global rate limiting.
+- Real evaluation/metrics (no labeled photo set); face and plate blurring; official reporting-channel links; bring-your-own-key; global rate limiting.
 
 ## AI models and keys
 - Primary: Groq `qwen/qwen3.8-27b`. Fallback: OpenRouter `nvidia/nemotron-3.5-super-vl:free` (reasoning off). Second fallback: Gemini `gemini-2.5-flash` (wired in; NOT yet run in this configuration, no key set yet). Keys come from environment variables (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`), never committed. Temperature 0.2.
@@ -61,4 +61,4 @@ Deployed on Render free tier (instances sleep when idle; shared keys; see limits
 Vision stage unevaluated; the crowded-train photo was accepted as an "other civic issue" (over-acceptance risk); one observation on a face photo described a person's action although the prompt says not to describe individuals; validator is pattern-based; English and Hindi only; no blurring; provider quotas are the practical ceiling for a public demo; when both providers are throttled users see a "busy" message.
 
 ## Remaining user actions
-Screenshots; confirm rights for the three user-supplied photos before showing them publicly; consider $10 OpenRouter credit or Groq's dev tier before a live demo; native-speaker review of Hindi strings; label a photo set and run `eval/run_eval.py`.
+Confirm rights for the three user-supplied photos before showing them publicly; consider $10 OpenRouter credit or Groq's dev tier before a live demo; native-speaker review of Hindi strings; label a photo set and run `eval/run_eval.py`.

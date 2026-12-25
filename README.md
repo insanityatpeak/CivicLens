@@ -20,7 +20,22 @@ A citizen uploads a photo. CivicLens lists what the AI can **see** and what it o
 - **Code checks the AI.** A rule-based validator flags invented phone numbers, dates, departments, links and locations, claims that the complaint was "submitted", and inferences stated as fact. On failure the draft is regenerated once; remaining warnings are shown to the user.
 - **Privacy-aware.** Photos are re-encoded (dropping EXIF/GPS), not stored by the app, and a warning appears if faces or number plates are reported.
 
-*Screenshots: not yet captured. Architecture notes: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).*
+## Screenshots
+From the live site, using the pothole example photo and a made-up location.
+
+**Verify:** what the AI saw and what it only assumed, each item removable.
+
+![Verify step listing observations tagged Seen in photo or Assumed](docs/screenshots/verify.png)
+
+**Draft:** an editable complaint with the source of every statement.
+
+![Draft step showing the complaint next to where each statement comes from](docs/screenshots/draft.png)
+
+**Hindi, on a phone-sized screen**
+
+<img src="docs/screenshots/hindi-mobile.png" alt="Hindi complaint draft at mobile width" width="300">
+
+Architecture notes: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## AI/ML architecture
 ```mermaid
