@@ -4,7 +4,8 @@
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
 const main = $("#main"), banners = $("#banners");
-const MAX_BYTES = 10 * 1024 * 1024;
+const MAX_BYTES = 10 * 1024 * 1024;  // server upload cap
+const MAX_SIDE = 1568;  // same as MAX_SIDE in analysis.py, so the server does not resize again
 const S = {
   lang: "en", status: null, view: "analyze",
   file: null, imgUrl: null, sample: null, demo: null,
@@ -220,20 +221,40 @@ function endBusy() { S.busy = null; clearInterval(timer); }
 function setFile(f) {
   if (!f) return;
   if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { S.error = { kind: "type", message: window.I18N[S.lang].dropHint }; render(); return; }
-  if (f.size > MAX_BYTES) { S.error = { kind: "size", message: window.I18N[S.lang].dropHint }; render(); return; }
   if (S.imgUrl) URL.revokeObjectURL(S.imgUrl);
   S.file = f; S.sample = null; S.imgUrl = URL.createObjectURL(f); S.error = null; render({ focus: false });
+}
+
+/* Shrink and re-encode on the device: big camera photos fit the upload cap and EXIF/GPS never leaves the phone.
+   If the browser cannot decode the photo, the original goes to the server (when small enough), which gives the exact error. */
+async function shrinkPhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const k = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.92));
+    if (!blob) throw new Error("encode failed");
+    return new File([blob], "photo.jpg", { type: "image/jpeg" });
+  } catch {
+    if (file.size > MAX_BYTES) throw { kind: "size", message: t("errShrink") };
+    return file;
+  } finally { URL.revokeObjectURL(url); }
 }
 
 async function analyze(sampleId) {
   if (sampleId) { const x = S.status.samples.find((s) => s.id === sampleId); S.sample = sampleId; S.file = null; S.imgUrl = x.url; }
   const fd = new FormData();
-  if (S.sample) fd.append("sample", S.sample); else fd.append("file", S.file);
   let demo = S.demo;
   if (demo && S.sample) { const x = S.status.samples.find((q) => q.id === S.sample); if (x && x.demo_scenario) demo = x.demo_scenario; }
   if (demo) fd.append("demo", demo);
   startBusy("analyze"); render({ focus: true });
   try {
+    if (S.sample) fd.append("sample", S.sample); else fd.append("file", await shrinkPhoto(S.file));
     const r = await api("/api/analyze", { method: "POST", body: fd });
     S.analysis = r.analysis; S.isFallback = r.is_fallback;
     S.keep = new Set(r.analysis.observations.map((o) => o.id)); S.category = r.analysis.category;

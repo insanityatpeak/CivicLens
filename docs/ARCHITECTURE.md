@@ -3,7 +3,7 @@
 CivicLens turns a photo of a civic problem into an editable complaint draft in which every statement is traceable to its source.
 
 ## Flow
-1. **Validate** (`web/server.py`, `analysis.py`): size and type check, resize, re-encode with Pillow (drops EXIF/GPS). Photos are not stored.
+1. **Shrink on the device** (`web/static/app.js`): the browser resizes the photo to 1568 px and re-encodes it before upload, which also drops EXIF/GPS. If the browser cannot decode it, the original is uploaded when under 10 MB. Then **validate** (`web/server.py`, `analysis.py`): size and type check, resize, re-encode with Pillow (drops EXIF/GPS). Photos are not stored.
 2. **Stage 1, vision** (`analysis.py`): a vision model returns *observations*, each marked `observed` or `inferred` with a confidence, plus category and privacy flags (faces, number plates).
 3. **Uncertainty policy** (`analysis.py`, plain code, not the model): no civic issue -> stop with "nothing to report"; unsure -> ask one clarifying question; otherwise continue.
 4. **User details**: location, whether it is ongoing, free-text notes, output language (EN/HI).

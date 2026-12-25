@@ -3,7 +3,7 @@
 What CivicLens does with your data, as implemented in this repository.
 
 ## Processed
-- **Your photo.** Validated, auto-rotated, resized (longest side 1568 px) and re-encoded as JPEG, which drops EXIF metadata including GPS. The re-encoded image is sent to the configured AI provider (Groq, OpenRouter or Google Gemini, tried in that order) for analysis.
+- **Your photo.** Shrunk and re-encoded in your browser before upload, which normally removes EXIF metadata including GPS on your device (if the browser cannot read the photo, the original is uploaded). On the server it is validated, auto-rotated, resized (longest side 1568 px) and re-encoded as JPEG, which drops EXIF metadata including GPS. The re-encoded image is sent to the configured AI provider (Groq, OpenRouter or Google Gemini, tried in that order) for analysis.
 - **Text you type** (location, notes, answer to the clarifying question) and the evidence list derived from your photo. These are sent to an AI provider to write the draft.
 - **Your IP address**, held in server memory only, to enforce the 10-analyses-per-hour limit. It is not written to disk or logs.
 

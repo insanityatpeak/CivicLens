@@ -28,5 +28,5 @@ Open the URL, run an example photo, and confirm there is **no** red "DEMONSTRATI
 - OpenRouter free models: 50 requests per day in total (1,000 with $10 credit). When it is used up there is no fallback and users see a "busy" message.
 
 ## Mitigations in the app
-10 MB upload cap; cap of 10 real-model analyses per client IP per hour (in-memory, resets on server restart); visible fallback banner; provider errors shown in plain language, details only in server logs.
+10 MB upload cap (the browser shrinks photos first); cap of 10 real-model analyses per client IP per hour (in-memory, resets on server restart); visible fallback banner; provider errors shown in plain language, details only in server logs.
 Not built: global rate limiting, bring-your-own-key, persistent storage (nothing is stored by design).
