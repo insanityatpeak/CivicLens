@@ -21,3 +21,26 @@ jobs:
       # CVE-2026-137940: Pillow ImageMath crash. CivicLens never uses ImageMath and no fixed release exists yet.
       # Remove this ignore once Pillow ships a fix.
       - run: pip-audit -r requirements.lock --ignore-vuln CVE-2026-137940
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - phone: iphone
+            browser: webkit
+          - phone: pixel
+            browser: chromium
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.lock
+            requirements-e2e.txt
+      - run: pip install -r requirements.lock -r requirements-e2e.txt
+      - run: playwright install --with-deps --only-shell ${{ matrix.browser }}
+      - run: pytest -q e2e -k ${{ matrix.phone }}

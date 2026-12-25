@@ -15,6 +15,14 @@ pytest -q --cov        # fails under 90% coverage
 pip-audit -r requirements.lock
 ```
 
+## Phone checks (a separate CI job)
+Emulated iPhone (WebKit) and Pixel (Chromium), on the demonstration fallback, so no keys are needed:
+```
+pip install -r requirements-e2e.txt
+playwright install webkit chromium
+pytest e2e             # add -k iphone or -k pixel for one phone
+```
+
 ## Dependencies
 Edit `requirements.txt`, then regenerate the lockfile:
 `pip-compile --strip-extras -o requirements.lock requirements.txt`
