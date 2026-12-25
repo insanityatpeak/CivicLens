@@ -1,6 +1,6 @@
 # CivicLens Final Status
 
-Date: 2026-11-05. Repo: https://github.com/insanityatpeak/CivicLens (public). Live: https://civiclens-prns.onrender.com/ (Render free tier).
+Date: 2026-11-05, updated 2026-12-25. Repo: https://github.com/insanityatpeak/CivicLens (public). Live: https://civiclens-prns.onrender.com/ (Render free tier).
 Stack: FastAPI backend + static single-page frontend; Groq (primary), OpenRouter then Gemini (fallbacks); labeled demonstration fallback.
 
 ## Features
@@ -14,11 +14,12 @@ Stack: FastAPI backend + static single-page frontend; Groq (primary), OpenRouter
 - Provider fallback: with Groq forced to fail, OpenRouter answered and the draft passed (single run). Groq 429s during testing also fell through to OpenRouter.
 - Validator: injected phone, date, department, unknown source, invented location, unhedged inference, submission claim, inference listed as photo evidence, English words in Hindi text (unit tests).
 - Friendly provider errors (quota text instead of raw API output) shown in the UI.
+- Phone use: the owner tried the live site on a real phone (2026-12-25, one device). CI runs the full flow and photo shrinking on an emulated iPhone (WebKit) and Pixel (Chromium).
 - Per-IP hourly analysis cap (tests, with a real-style provider stub).
 - Deployed and loaded: https://civiclens-prns.onrender.com/ (garbage example to English draft to Hindi draft, desktop and mobile, no fallback banner).
 
 **Implemented but unverified**
-- Camera capture on a real phone; Safari, Firefox and other browsers; any screen reader.
+- Safari itself (only its WebKit engine, emulated), Firefox and other browsers; any screen reader.
 - Hindi interface strings (written by the assistant, no native-speaker review) and Hindi draft quality (readable, judged by the AI assistant only).
 - OpenRouter fallback on the live site (verified locally only).
 - Clarifying question and no-issue decline with a real model (no suitable real photo produced them; verified with the labeled fallback and unit tests).
@@ -39,6 +40,7 @@ src/civiclens/providers/      base, openai_compat (Groq/OpenRouter), chain (fall
 src/civiclens/                config, schemas, analysis, complaint, safety (validator), i18n, parsing, export, evalmetrics
 scripts/                      spike.py, run_pipeline.py
 eval/                         run_eval.py, dataset.csv (empty), REPORT.md (no eval run)
+e2e/                          phone-sized browser checks (emulated iPhone and Pixel)
 tests/                        analysis, safety, complaint, mock/export, eval, providers, web
 docs/                         ARCHITECTURE, DECISIONS, UI_DESIGN, PROJECT_STATE, DEPLOY, FINAL_STATUS
 data/                         SOURCES.md; samples/pothole.jpg and garbage.jpg (CC0, committed); three user photos stay local
@@ -46,7 +48,7 @@ Dockerfile, render.yaml       deployment files
 ```
 
 ## Tests
-86 tests, ruff and mypy run in CI on every push. They use scripted, canned or mocked-HTTP providers: they test logic, not model quality. Browser checks were scripted with Playwright (not part of the repo test suite).
+86 tests, ruff and mypy run in CI on every push. They use scripted, canned or mocked-HTTP providers: they test logic, not model quality. Phone-sized browser checks (`e2e/`) run as separate CI jobs; the earlier desktop checks were one-off Playwright scripts.
 
 ## Evaluation
 None. `eval/REPORT.md` says so. Real-model checks so far are single runs: Groq English and Hindi drafts on two photos (all validator-pass), OpenRouter Hindi N=8 (all pass after retry, median 7.6 s), no ground-truth labels, same author as the prompts.
