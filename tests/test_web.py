@@ -1,4 +1,6 @@
 """HTTP-level tests of the FastAPI app using the labeled demonstration fallback (pipeline LOGIC, not model quality)."""
+import time
+
 import pytest
 from conftest import jpeg_bytes
 from fastapi.testclient import TestClient
@@ -132,7 +134,7 @@ def test_cap_is_per_ip_not_global(monkeypatch):
 
 def test_window_expires(monkeypatch):
     server._runs.clear()
-    server._runs["9.9.9.9"].append(0.0)  # ancient timestamp
+    server._runs["9.9.9.9"].append(time.monotonic() - server.RUN_WINDOW_S - 1)  # just outside the window
     assert server._runs_used("9.9.9.9") == 0
 
 
