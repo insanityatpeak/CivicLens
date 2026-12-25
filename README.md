@@ -6,7 +6,7 @@
 
 Built by Priyanshu ([@insanityatpeak](https://github.com/insanityatpeak)): a photo-to-complaint assistant that shows where every claim in the draft comes from.
 
-> **Status: working, deployed, not yet evaluated.** The full flow runs end to end with real models and is deployed on Render (free tier). 79 automated tests cover the logic, not model quality. There is no labeled photo set yet, so accuracy and Hindi quality are unmeasured; real-model runs so far are single smoke tests. See [Evaluation](#evaluation-results) and [Limitations](#limitations).
+> **Status: working, deployed, not yet evaluated.** The full flow runs end to end with real models and is deployed on Render (free tier). 85 automated tests cover the logic, not model quality. There is no labeled photo set yet, so accuracy and Hindi quality are unmeasured; real-model runs so far are single smoke tests. See [Evaluation](#evaluation-results) and [Limitations](#limitations).
 
 ## The problem
 Reporting a pothole, a garbage pile or stagnant water is a hassle: you must pick the right category, find the right department, write a convincing complaint, often in a language that is not your own, and include details (where? how long?) that you may not think about. So most issues go unreported.
@@ -63,7 +63,7 @@ No key yet? Click **Use demonstration fallback** in the app (it appears when no 
 ```
 python scripts/spike.py [image]                     # one real model call + Hindi check
 python scripts/run_pipeline.py photo.jpg --lang hi  # full pipeline in the terminal
-pytest                                              # 79 tests (logic, not model quality)
+pytest                                              # 85 tests (logic, not model quality)
 ```
 
 ## How to use
@@ -76,7 +76,7 @@ pytest                                              # 79 tests (logic, not model
 ## Evaluation results
 **No real evaluation has been run.** There is no labeled photo set yet, so there are no accuracy, latency or Hindi-quality numbers to report. Small single-run checks (not an evaluation) used real models: vision on the pothole, garbage and three user photos; English and Hindi drafts on two photos via Groq (all passed the validator); OpenRouter Hindi drafts N=8 (all passed after the automatic retry, median 7.6 s). Accuracy of photo reading against labels has not been measured. The harness exists and is tested: `python eval/run_eval.py --split test` (see [`eval/REPORT.md`](eval/REPORT.md) for the dataset checklist, method and threats to validity). Runs on the demonstration fallback are stamped *harness test only*.
 
-What *is* verified (see `docs/PROJECT_STATE.md` for exact commands and outputs): 79 unit and HTTP-level tests pass, including injected fabrications being caught by the validator and provider fallback order; lint is clean; install works in a fresh virtual environment; a scan found no secrets in the tree or git history. These tests use a scripted or canned provider, so they say nothing about model quality.
+What *is* verified (see `docs/PROJECT_STATE.md` for exact commands and outputs): 85 unit and HTTP-level tests pass, including injected fabrications being caught by the validator and provider fallback order; lint is clean; install works in a fresh virtual environment; a scan found no secrets in the tree or git history. These tests use a scripted or canned provider, so they say nothing about model quality.
 
 ## Limitations
 - Real-model behavior is barely measured: category accuracy from real photos, the vision prompt, Hindi quality (readable to the assistant, not reviewed by a native speaker), and whether generating Hindi directly beats translating are all **unmeasured**.
@@ -95,13 +95,13 @@ What *is* verified (see `docs/PROJECT_STATE.md` for exact commands and outputs):
 - Secrets live in environment variables only.
 
 ## Future enhancements
-Verified links to official reporting channels; more Indian languages; face and plate blurring; optional geotagging from EXIF with explicit consent; bring-your-own-key and server-side rate limiting; a citizen-to-authority feedback loop.
+Verified links to official reporting channels; more Indian languages; face and plate blurring; optional geotagging from EXIF with explicit consent; bring-your-own-key and a global (all-users) rate limit; a citizen-to-authority feedback loop.
 
 ## AI-assisted development disclosure
 AI coding assistance was used for planning, implementation and testing; the runtime models are listed under Technology stack. All behavior claimed in this README was checked by running the code, and gaps are listed under Limitations.
 
 ## License
-No license file has been added yet, so all rights are reserved by default.
+MIT, see [`LICENSE`](LICENSE).
 
 ## Acknowledgments
-Sample image sources and licenses: see `data/SOURCES.md` (no images added yet).
+Sample image sources and licenses: see [`data/SOURCES.md`](data/SOURCES.md).
