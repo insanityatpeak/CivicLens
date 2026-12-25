@@ -18,4 +18,6 @@ jobs:
       - run: ruff check .
       - run: mypy
       - run: pytest -q --cov
-      - run: pip-audit -r requirements.lock
+      # CVE-2026-137940: Pillow ImageMath crash. CivicLens never uses ImageMath and no fixed release exists yet.
+      # Remove this ignore once Pillow ships a fix.
+      - run: pip-audit -r requirements.lock --ignore-vuln CVE-2026-137940
