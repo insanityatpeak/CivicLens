@@ -2,6 +2,6 @@
 pytest>=9.2.0,<10
 pytest-cov>=7.1.0
 ruff>=0.5
-mypy>=2.4.1
+mypy>=2.5.0
 pip-audit>=2.10.1
 httpx2  # Starlette's TestClient now prefers httpx2; avoids the deprecation warning
